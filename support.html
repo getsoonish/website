@@ -32,8 +32,9 @@ img { max-width: 100%; }
 </head>
 <body>
 <style>
-/* Support, in the home and features pages' look: the morning sky up top, then the questions
-   grouped in the Scratchpad's ruled margin, each one folded until it's tapped, like a folder.
+/* Support, in the home and features pages' look: the morning sky up top, every question listed
+   under it, then each topic in the Scratchpad's ruled margin with its answers open (Nov 29, 2026,
+   owner: no folders, like Features).
    Quiet and practical: one warm accent, no night or evening bands. */
 :root {
   --ink: #2A2018;
@@ -85,30 +86,48 @@ a { color: var(--accent); }
 .contact p { margin: 0; color: var(--ink2); font-size: 15px; }
 .contact p b { color: var(--ink); font-weight: 650; }
 
-.jump { list-style: none; padding: 0; margin: 34px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 980px; }
-.jump .tile { display: grid; align-content: start; gap: 2px; height: 100%; padding: 12px 14px 13px; border-radius: 14px; text-decoration: none; background: var(--tint); border: 1px solid rgba(101, 88, 80, .1); transition: background .15s, border-color .15s; }
-.jump .tile:hover { background: rgba(212, 105, 47, .1); border-color: rgba(212, 105, 47, .35); }
-.jump b { font-family: var(--display); font-weight: 650; font-size: 17px; color: var(--ink); }
-.jump span { font-size: 14px; line-height: 1.35; color: var(--ink2); }
 
 .sec { position: relative; display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 0 40px; padding-block: 44px; scroll-margin-top: 10px; }
 .sec::before { content: ""; position: absolute; left: 140px; top: 0; bottom: 0; border-left: 1.5px solid var(--margin); }
 .sec > .label { margin: 0; font-family: var(--display); font-weight: 600; font-size: 15px; color: #9A4218; text-align: right; padding: 18px 18px 0 0; line-height: 1.25; }
-.qs { max-width: 760px; border-top: 1px solid var(--rule); }
-details { border-bottom: 1px solid var(--rule); }
-summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 18px; align-items: baseline; padding: 16px 0; font-family: var(--display); font-weight: 650; font-size: clamp(18px, 1.7vw, 20px); line-height: 1.3; color: var(--ink); }
-summary::-webkit-details-marker { display: none; }
-summary h3 { margin: 0; font: inherit; }
-summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 4px; border-right: 2px solid var(--ink2); border-bottom: 2px solid var(--ink2); transform: translateY(-3px) rotate(45deg); transition: transform .2s; }
-details[open] summary::after { transform: translateY(2px) rotate(225deg); }
-summary:hover { color: var(--accent); }
-summary:focus-visible { outline: 3px solid #2A2018; outline-offset: 4px; border-radius: 6px; }
-.a { padding: 0 0 20px; color: var(--ink2); max-width: 64ch; }
+/* Every question at the top, grouped by topic; each jumps straight to its answer (Nov 29, 2026,
+   owner: like the Features page, no folders). */
+.questions { padding-block: 34px 30px; scroll-margin-top: 16px; }
+.questions .wrap { columns: 2; column-gap: 48px; }
+.questions .group { break-inside: avoid; margin: 0 0 26px; }
+.questions h2 { margin: 0 0 4px; font-family: var(--display); font-weight: 600; font-size: 15px; line-height: 1.25; }
+.questions h2 a { color: #9A4218; text-decoration: none; display: inline-block; padding-block: 6px; }
+.questions ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.questions li { border-bottom: 1px solid var(--rule); }
+.questions li a { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; min-height: 44px; padding: 11px 0; text-decoration: none; color: var(--ink);
+  font-family: var(--display); font-weight: 650; font-size: clamp(17px, 1.6vw, 19px); line-height: 1.3; }
+.questions li a::after { content: "\2193"; color: var(--accent); font-family: var(--text); flex: none; }
+.questions li a:hover { color: var(--accent); }
+.questions li a:focus-visible { outline: 3px solid #2A2018; outline-offset: 3px; border-radius: 6px; }
+
+.qs { max-width: 760px; }
+.q { padding: 18px 0 22px; border-top: 1px solid var(--rule); scroll-margin-top: 16px; }
+.q:last-child { border-bottom: 1px solid var(--rule); }
+.q h3 { margin: 0 0 10px; font-family: var(--display); font-weight: 700; font-size: clamp(19px, 1.9vw, 22px); line-height: 1.25; color: var(--ink); text-wrap: balance; }
+.q:target h3 { color: var(--accent); }
+.a { color: var(--ink2); max-width: 64ch; }
 .a p { margin: 0 0 12px; }
 .a p:last-child { margin-bottom: 0; }
 .a b { color: var(--ink); font-weight: 650; }
 .a ol, .a ul { margin: 0 0 12px; padding-left: 22px; display: grid; gap: 8px; }
 .a q { quotes: "\201C" "\201D"; }
+
+/* Back to the questions: shown once the list at the top has scrolled away, like Features. */
+.totop { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 20;
+  display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px 0 13px; border-radius: 999px;
+  background: #FBF4EA; color: var(--ink); border: 1px solid rgba(101, 88, 80, .28); box-shadow: 0 6px 18px rgba(42, 32, 24, .18);
+  font-family: var(--display); font-weight: 700; font-size: 15px; text-decoration: none;
+  opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s; }
+.totop.on { opacity: 1; visibility: visible; transform: none; transition: opacity .2s ease, transform .2s ease; }
+.totop svg { width: 16px; height: 16px; flex: none; }
+.totop:hover { background: #FFF9F1; }
+.totop:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .totop, .totop.on { transition: none; transform: none; } }
 
 .close { background: linear-gradient(180deg, var(--page) 0%, #F1D6C2 35%, #DDA9A0 100%); }
 .close .in { padding-block: 80px 40px; text-align: center; }
@@ -124,8 +143,7 @@ footer .tm { max-width: 70ch; margin: 10px auto 0; opacity: .85; }
   .sec { grid-template-columns: 1fr; padding-block: 32px; }
   .sec::before { display: none; }
   .sec > .label { text-align: left; padding: 0 0 6px; }
-  .jump { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .jump li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .questions .wrap { columns: 1; }
   .topbar nav { gap: 14px; font-size: 15px; }
 }
 @media print { * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .clipbtn { display: none; } }
@@ -159,101 +177,202 @@ footer .tm { max-width: 70ch; margin: 10px auto 0; opacity: .85; }
         <p><b>Testing the beta?</b> Take a screenshot in Soonish and TestFlight offers to send it to us with a comment.</p>
       </div>
     </div>
-    <ul class="jump" aria-label="Topics">
-      <li><a class="tile" href="#your-day"><b>Your day</b><span>Picks, checking off, your goal</span></a></li>
-      <li><a class="tile" href="#dates"><b>Dates</b><span>Days, deadlines, repeats, times</span></a></li>
-      <li><a class="tile" href="#days-off"><b>Days off</b><span>Rest, and Need a minute</span></a></li>
-      <li><a class="tile" href="#badges"><b>Badges</b><span>How they work, sharing</span></a></li>
-      <li><a class="tile" href="#plus"><b>Soonish Plus</b><span>The extras, and your Mac</span></a></li>
-      <li><a class="tile" href="#look"><b>Look and nudges</b><span>Sky, widget, notifications</span></a></li>
-      <li><a class="tile" href="#your-data"><b>Your data</b><span>Backups, starting over</span></a></li>
-    </ul>
   </div>
 </div>
+
+<nav class="questions" id="list" aria-label="Questions">
+    <div class="wrap">
+      <div class="group">
+        <h2><a href="#your-day">Your day</a></h2>
+        <ul>
+          <li><a href="#why-only-one-thing-a-day">Why only one thing a day?</a></li>
+          <li><a href="#how-does-soonish-pick-for-me">How does Soonish pick for me?</a></li>
+          <li><a href="#i-finished-something-that-wasnt-in">I finished something that wasn’t in today’s picks. Does it count?</a></li>
+          <li><a href="#i-checked-something-off-by-accident">I checked something off by accident.</a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h2><a href="#dates">Dates</a></h2>
+        <ul>
+          <li><a href="#how-do-i-put-a-task">How do I put a task on a certain day?</a></li>
+          <li><a href="#whats-the-difference-between-a-day">What’s the difference between a day and a deadline?</a></li>
+          <li><a href="#i-gave-a-task-the-wrong">I gave a task the wrong date.</a></li>
+          <li><a href="#can-tasks-repeat">Can tasks repeat?</a></li>
+          <li><a href="#can-soonish-remind-me-at-a">Can Soonish remind me at a certain time?</a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h2><a href="#days-off">Days off</a></h2>
+        <ul>
+          <li><a href="#how-do-i-take-a-day">How do I take a day off?</a></li>
+          <li><a href="#can-i-take-a-day-off">Can I take a day off after the fact?</a></li>
+          <li><a href="#what-is-need-a-minute">What is Need a minute?</a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h2><a href="#badges">Badges</a></h2>
+        <ul>
+          <li><a href="#how-do-badges-work">How do badges work?</a></li>
+          <li><a href="#can-i-share-a-badge">Can I share a badge?</a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h2><a href="#plus">Soonish Plus</a></h2>
+        <ul>
+          <li><a href="#is-there-an-ipad-mac-or">Is there an iPad, Mac or Apple Watch app?</a></li>
+          <li><a href="#what-is-soonish-plus">What is Soonish Plus?</a></li>
+          <li><a href="#how-do-i-add-things-from">How do I add things from my Mac?</a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h2><a href="#look">Look and nudges</a></h2>
+        <ul>
+          <li><a href="#why-did-the-sky-stop-moving">Why did the sky stop moving?</a></li>
+          <li><a href="#my-widget-is-dark-but-my">My widget is dark, but my Home Screen is light.</a></li>
+          <li><a href="#the-nudges-are-too-much-or">The nudges are too much (or not enough).</a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h2><a href="#your-data">Your data</a></h2>
+        <ul>
+          <li><a href="#where-is-my-data">Where is my data?</a></li>
+          <li><a href="#how-do-i-erase-everything-and">How do I erase everything and start over?</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 
 <div class="wrap">
   <section class="sec" id="your-day">
     <h2 class="label">Your day</h2>
     <div class="qs">
-      <details><summary><h3>Why only one thing a day?</h3></summary><div class="a">
+      <article class="q" id="why-only-one-thing-a-day">
+        <h3>Why only one thing a day?</h3>
+        <div class="a">
         <p>Starting is the hardest part, so Soonish starts you with one. Once one a day has become a habit, it asks if you’d like two a day, then three. You can change it any time in <b>Settings → Daily goal</b>, and doing more is always welcome: it all counts.</p>
         <p>A day with nothing on your list is a quiet day, and it never breaks your streak.</p>
-      </div></details>
-      <details><summary><h3>How does Soonish pick for me?</h3></summary><div class="a">
+      </div>
+      </article>
+      <article class="q" id="how-does-soonish-pick-for-me">
+        <h3>How does Soonish pick for me?</h3>
+        <div class="a">
         <p>Anything due today comes first, then tasks you’ve marked Important, then what’s due soon and how long things have been waiting. A task set for a later day waits for that day, and a deadline more than a week away waits until it’s closer. It never gives you more than one task marked Heavy at once, unless two are due today.</p>
-        <p>Each pick shows a small reason. Don’t like one? Swap it out, and use <b>Back to Soonish’s picks</b> to undo.</p>
+        <p>Each pick shows a small reason. Don’t like one? Swap it out from its <b>•••</b> menu, and tap <b>Undo</b> if you change your mind.</p>
         <p>Done with today and want more? <b>Keep going</b> brings the next thing: anything left for today, then what’s coming soonest, then things with no date. The Scratchpad’s Up next always shows the same thing.</p>
-      </div></details>
-      <details><summary><h3>I finished something that wasn’t in today’s picks. Does it count?</h3></summary><div class="a">
+      </div>
+      </article>
+      <article class="q" id="i-finished-something-that-wasnt-in">
+        <h3>I finished something that wasn’t in today’s picks. Does it count?</h3>
+        <div class="a">
         <p>Yes. Anything you finish counts toward your daily goal, whether it’s one of today’s picks or something from the Scratchpad. The sun rises on Today, nudges stop, and the day’s little sun lights up. It all counts toward Wins and badges too.</p>
-      </div></details>
-      <details><summary><h3>I checked something off by accident.</h3></summary><div class="a">
+      </div>
+      </article>
+      <article class="q" id="i-checked-something-off-by-accident">
+        <h3>I checked something off by accident.</h3>
+        <div class="a">
         <p>Tap the check again to undo it. Or tap <b>•••</b> (or touch and hold the task) and choose <b>Mark as not done</b>. You can also find it in the Done tab. It goes back exactly where it was.</p>
-      </div></details>
+      </div>
+      </article>
     </div>
   </section>
 
   <section class="sec" id="dates">
     <h2 class="label">Dates</h2>
     <div class="qs">
-      <details><summary><h3>How do I put a task on a certain day?</h3></summary><div class="a">
+      <article class="q" id="how-do-i-put-a-task">
+        <h3>How do I put a task on a certain day?</h3>
+        <div class="a">
         <p>Just type the day anywhere in the line: <q>call mom tomorrow</q>, <q>dentist fri</q>, <q>rent oct 30</q> or <q>10/30</q>. The task waits in the Scratchpad and joins today’s picks that morning. <q>this weekend</q> means Saturday, and <q>next fri</q> means Friday of next week.</p>
         <p>You can also tap <b>•••</b> on a task and choose <b>Set a date</b>.</p>
-      </div></details>
-      <details><summary><h3>What’s the difference between a day and a deadline?</h3></summary><div class="a">
+      </div>
+      </article>
+      <article class="q" id="whats-the-difference-between-a-day">
+        <h3>What’s the difference between a day and a deadline?</h3>
+        <div class="a">
         <p>A plain date (<q>fri</q>) is the day you’ll do it, so it stays out of today’s picks until then. Add <q>by</q> or <q>due</q> (<q>by fri</q>) and it’s a deadline instead: Soonish may pick it earlier when there’s room. Switch between the two under Set a date or in Edit.</p>
-      </div></details>
-      <details><summary><h3>I gave a task the wrong date.</h3></summary><div class="a">
+      </div>
+      </article>
+      <article class="q" id="i-gave-a-task-the-wrong">
+        <h3>I gave a task the wrong date.</h3>
+        <div class="a">
         <p>Tap <b>•••</b> on the task and choose <b>Set a date</b> (or <b>Change date</b>). This works on Today too: pick a later day and it leaves today’s list and waits for that day.</p>
-      </div></details>
-      <details><summary><h3>Can tasks repeat?</h3></summary><div class="a">
+      </div>
+      </article>
+      <article class="q" id="can-tasks-repeat">
+        <h3>Can tasks repeat?</h3>
+        <div class="a">
         <p>Yes. Type <q>every day</q>, <q>every weekday</q>, <q>every mon and thu</q>, <q>on tuesdays</q>, <q>weekly</q> or <q>each day this week</q>, or tap <b>•••</b> and choose <b>Repeat</b> to pick the days and an optional last day.</p>
         <p>Each repeat joins today’s picks on its day. Check it off and the next one waits for its day. Miss a day and it simply moves on: nothing piles up, and nothing counts against you.</p>
-      </div></details>
-      <details><summary><h3>Can Soonish remind me at a certain time?</h3></summary><div class="a">
+      </div>
+      </article>
+      <article class="q" id="can-soonish-remind-me-at-a">
+        <h3>Can Soonish remind me at a certain time?</h3>
+        <div class="a">
         <p>Yes. Add a time when you type a task (<q>call doctor at 3pm</q>, <q>dentist fri 9:30am</q> or just <q>320p</q>), or tap <b>•••</b>, then <b>Change date</b> and <b>Set time</b>.</p>
         <p>Then turn on <b>Settings → Nudges → Heads-up for timed tasks</b> and choose 15 minutes, 30 minutes or an hour before. You get one notification, even on a day off, and none if the task is already done.</p>
-      </div></details>
+      </div>
+      </article>
     </div>
   </section>
 
   <section class="sec" id="days-off">
     <h2 class="label">Days off</h2>
     <div class="qs">
-      <details><summary><h3>How do I take a day off?</h3></summary><div class="a">
+      <article class="q" id="how-do-i-take-a-day">
+        <h3>How do I take a day off?</h3>
+        <div class="a">
         <p>At the top of Today, tap the umbrella and pick the day. Days off never break your streak, and the app stays quiet on them. To skip the same days every week, change <b>Active days</b> in Settings.</p>
-      </div></details>
-      <details><summary><h3>Can I take a day off after the fact?</h3></summary><div class="a">
+      </div>
+      </article>
+      <article class="q" id="can-i-take-a-day-off">
+        <h3>Can I take a day off after the fact?</h3>
+        <div class="a">
         <p>For yesterday, yes. If yesterday had nothing checked off and that would cost your week its Steady or Perfect week, Soonish asks the next morning if you’d like to count it as a day off. It only goes back one day.</p>
         <p>To catch it the same day, keep <b>Day off reminder</b> on in Settings. If nothing’s checked off by your evening note’s time and your week is on the line, Soonish asks if you’re taking a day off, with a button to take it.</p>
-      </div></details>
-      <details><summary><h3>What is Need a minute?</h3></summary><div class="a">
+      </div>
+      </article>
+      <article class="q" id="what-is-need-a-minute">
+        <h3>What is Need a minute?</h3>
+        <div class="a">
         <p>For when it’s all too much. Tap <b>Need a minute</b> on Today (or use its Lock Screen widget) and everything else hides. Choose three slow breaths, a 2-minute reset, or Clear my head, where you can write or say what’s on your mind.</p>
         <p><b>Let it go</b> clears it away and saves nothing. <b>Keep it</b> saves it privately on your phone under Kept thoughts, which open with Face ID.</p>
-      </div></details>
+      </div>
+      </article>
     </div>
   </section>
 
   <section class="sec" id="badges">
     <h2 class="label">Badges</h2>
     <div class="qs">
-      <details><summary><h3>How do badges work?</h3></summary><div class="a">
+      <article class="q" id="how-do-badges-work">
+        <h3>How do badges work?</h3>
+        <div class="a">
         <p>You earn badges for Steady and Perfect weeks, your best week yet, going above and beyond, doing things you chose yourself, coming back after time away, focus time and milestones. There are once-a-year ones too, for New Year, St. Patrick’s Day, Halloween, Thanksgiving and each new season, and one for your first day off.</p>
         <p>They never expire, and days off never cost you one. Find them in Wins: tap one to bring it to the front, and tap it again to see why you earned it.</p>
-      </div></details>
-      <details><summary><h3>Can I share a badge?</h3></summary><div class="a">
-        <p>Yes. Tap <b>Share</b> when you earn one, or open any badge in Wins and tap Share. Pick a post, a Story or a short clip of the badge in its own scene, or copy just the badge. It shows the badge and when you earned it, never your tasks, and you choose where it goes.</p>
-      </div></details>
+      </div>
+      </article>
+      <article class="q" id="can-i-share-a-badge">
+        <h3>Can I share a badge?</h3>
+        <div class="a">
+        <p>Yes. Tap <b>Share</b> when you earn one, or open any badge in Wins and tap Share. It makes a picture of the badge and why you earned it, never your tasks, and you choose where it goes.</p>
+      </div>
+      </article>
     </div>
   </section>
 
   <section class="sec" id="plus">
     <h2 class="label">Soonish Plus</h2>
     <div class="qs">
-      <details><summary><h3>Is there an iPad, Mac or Apple Watch app?</h3></summary><div class="a">
-        <p>Not yet. Soonish is made for iPhone. With Soonish Plus, your one thing already shows on your Apple Watch in the Smart Stack. Apps for Apple Watch, iPad and Mac are on the way, and we’ll say so in the app’s update notes when each one is ready.</p>
-      </div></details>
-      <details><summary><h3>What is Soonish Plus?</h3></summary><div class="a">
+      <article class="q" id="is-there-an-ipad-mac-or">
+        <h3>Is there an iPad, Mac or Apple Watch app?</h3>
+        <div class="a">
+        <p>Not yet. Soonish is made for iPhone. Apps for Apple Watch, iPad and Mac are on the way, and we’ll say so in the app’s update notes when each one is ready.</p>
+        <p>Today on the Lock Screen, part of Soonish Plus, already shows your one thing on your Apple Watch in the Smart Stack.</p>
+      </div>
+      </article>
+      <article class="q" id="what-is-soonish-plus">
+        <h3>What is Soonish Plus?</h3>
+        <div class="a">
         <p>A few extras on top of Soonish, which stays free. They’re free for everyone during the beta, marked with a small Plus tag. Turn them on in <b>Settings → Soonish Plus</b>.</p>
         <ul>
           <li><b>Today on the Lock Screen and Dynamic Island.</b> It shows up when you open Soonish and today’s picks aren’t all done, and you can check them off right there. The first time, iOS asks to allow Live Activities.</li>
@@ -265,8 +384,11 @@ footer .tm { max-width: 70ch; margin: 10px auto 0; opacity: .85; }
           <li><b>Add from your Mac.</b> See the next question.</li>
         </ul>
         <p>Tell us if they’re worth paying for: <b>Settings → Soonish Plus → Worth paying for? Tell us.</b></p>
-      </div></details>
-      <details><summary><h3>How do I add things from my Mac?</h3></summary><div class="a">
+      </div>
+      </article>
+      <article class="q" id="how-do-i-add-things-from">
+        <h3>How do I add things from my Mac?</h3>
+        <div class="a">
         <p>With Add from your Mac, a list called Soonish in Apple’s Reminders becomes an inbox. Anything you put there moves into your Scratchpad.</p>
         <ol>
           <li>Turn on Reminders in iCloud on your iPhone and your Mac, with the same Apple Account on both.</li>
@@ -276,41 +398,59 @@ footer .tm { max-width: 70ch; margin: 10px auto 0; opacity: .85; }
           <li>Open Soonish on your iPhone. Each item lands in your Scratchpad with its day, time and notes. A link in the notes becomes the task’s link.</li>
         </ol>
         <p>It’s a one-way inbox: once an item is in Soonish, it’s removed from Reminders. Subtasks, images, flags, tags and the URL field don’t come across, since Apple doesn’t share them with other apps, so put a link in the notes instead. If something doesn’t show up, give iCloud a minute, then switch away from Soonish and back.</p>
-      </div></details>
+      </div>
+      </article>
     </div>
   </section>
 
   <section class="sec" id="look">
     <h2 class="label">Look and nudges</h2>
     <div class="qs">
-      <details><summary><h3>Why did the sky stop moving?</h3></summary><div class="a">
+      <article class="q" id="why-did-the-sky-stop-moving">
+        <h3>Why did the sky stop moving?</h3>
+        <div class="a">
         <p>Your iPhone is probably in Low Power Mode. Soonish holds its skies, water and backgrounds still then, to save battery, and they move again when it’s off. To keep a theme’s colors with nothing moving at all, turn off <b>Sky details</b> in Settings → Theme and app icon.</p>
-      </div></details>
-      <details><summary><h3>My widget is dark, but my Home Screen is light.</h3></summary><div class="a">
+      </div>
+      </article>
+      <article class="q" id="my-widget-is-dark-but-my">
+        <h3>My widget is dark, but my Home Screen is light.</h3>
+        <div class="a">
         <p>The widget follows your phone’s light or dark mode, set in Settings → Display &amp; Brightness. If your iPhone is in dark mode but you’ve made just the Home Screen light, the widget stays dark, because apps can’t see that setting.</p>
         <p>To fix it, open Soonish and go to <b>Settings → Light or dark</b>, then choose Light. Choose Match phone to go back.</p>
-      </div></details>
-      <details><summary><h3>The nudges are too much (or not enough).</h3></summary><div class="a">
+      </div>
+      </article>
+      <article class="q" id="the-nudges-are-too-much-or">
+        <h3>The nudges are too much (or not enough).</h3>
+        <div class="a">
         <p>Change the times in Settings, or swipe one away to remove it. They always stop as soon as your goal is done today, and never come on days off or while a Focus timer is running.</p>
-      </div></details>
+      </div>
+      </article>
     </div>
   </section>
 
   <section class="sec" id="your-data">
     <h2 class="label">Your data</h2>
     <div class="qs">
-      <details><summary><h3>Where is my data?</h3></summary><div class="a">
+      <article class="q" id="where-is-my-data">
+        <h3>Where is my data?</h3>
+        <div class="a">
         <p>On your iPhone. There’s no account, and nothing is sent to us.</p>
         <p>Soonish also makes one backup of its own, once a day: a file in a Soonish folder in your iCloud Drive. If you delete Soonish and install it again, it offers to bring your list back from that file. It holds your tasks, history, badges and settings, but not files or photos attached to tasks, or your theme photo. Turn it off or save a copy anywhere in <b>Settings → Backup and restore</b>.</p>
         <p>Your iPhone’s own iCloud Backup is separate. It includes everything in Soonish, attachments too, but it’s only used when you set up a new or erased iPhone, not when you reinstall one app. So keep your own copy of any attachment you can’t lose.</p>
-      </div></details>
-      <details><summary><h3>How do I erase everything and start over?</h3></summary><div class="a">
+      </div>
+      </article>
+      <article class="q" id="how-do-i-erase-everything-and">
+        <h3>How do I erase everything and start over?</h3>
+        <div class="a">
         <p>In <b>Settings → Backup and restore</b>, scroll to the bottom and tap <b>Erase everything and start fresh</b>. It clears your list, history, badges, settings, kept thoughts, attached files and theme photo, and Soonish starts like new.</p>
         <p>Your backups in iCloud Drive and any copies you saved aren’t touched, so you can bring one back afterward. Attached files and the theme photo aren’t in backups, so those can’t come back.</p>
-      </div></details>
+      </div>
+      </article>
     </div>
   </section>
 </div>
+
+<a class="totop" href="#list" aria-label="Back to the questions at the top"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg>Top</a>
 
 <div class="close">
   <div class="wrap in">
@@ -332,10 +472,12 @@ footer .tm { max-width: 70ch; margin: 10px auto 0; opacity: .85; }
     let d = ''; for (let i = 0; i <= 30; i++) { const q = pt(t * i / 30); d += (i ? ' L ' : 'M ') + q.x.toFixed(1) + ' ' + q.y.toFixed(1); } trail.setAttribute('d', d); { const ah = document.getElementById('ahead'); if (ah) { let a = ''; for (let i = 0; i <= 30; i++) { const q = pt(t + (1 - t) * i / 30); a += (i ? ' L ' : 'M ') + q.x.toFixed(1) + ' ' + q.y.toFixed(1); } ah.setAttribute('d', a); } } };
   draw(); addEventListener('resize', draw);
 
-  // A topic tile jumps to its group and opens its first question.
-  document.querySelectorAll('.jump .tile').forEach(t => t.addEventListener('click', () => {
-    const d = document.querySelector(t.getAttribute('href') + ' details'); if (d) d.open = true;
-  }));
+  // Back to the questions: the Top button shows once the list at the top has scrolled out of view.
+  (() => {
+    const list = document.getElementById('list'), top = document.querySelector('.totop');
+    if (!list || !top || !('IntersectionObserver' in window)) { if (top) top.classList.add('on'); return; }
+    new IntersectionObserver(([e]) => top.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(list);
+  })();
 
   // Copy the email address; if the clipboard is refused, select it instead.
   const btn = document.getElementById('copy'), email = document.getElementById('email');
