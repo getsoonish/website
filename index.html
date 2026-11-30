@@ -36,7 +36,7 @@ img { max-width: 100%; }
    path and "Start with one." as your one thing, with a circle to check it off and watch the sun
    rise, rays and all. Steven's story comes right after, with what Soonish leaves out, then the day in time-stamped sections
    (a ruled margin like the Scratchpad's): morning, midday, a night for Need a minute, a beach for a
-   day off, dusk for wins, evening for Plus, dawn for the sign-up.
+   day off, dusk for wins, evening for Plus, dawn for the pre-order.
    One look on purpose (the day is the theme), so no dark-mode remap. */
 :root {
   --ink: #2A2018;
@@ -118,14 +118,11 @@ a { color: var(--accent); }
 .mote { position: fixed; z-index: 41; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle, #FFF8E2, #FFE9B8 50%, rgba(242, 192, 102, 0)); box-shadow: 0 0 20px 7px rgba(255, 220, 150, .75); }
 
-.signup { display: grid; gap: 8px; max-width: 460px; }
-.signup label { font-weight: 650; }
-.signup .row { display: flex; gap: 8px; }
-.signup input { flex: 1; min-width: 0; font: inherit; padding: 13px 16px; border-radius: 999px; border: 1px solid rgba(42, 32, 24, .14); background: rgba(255, 252, 246, .9); color: var(--ink); }
-.signup input:focus-visible, .btn:focus-visible { outline: 3px solid #2A2018; outline-offset: 2px; }
-.btn { font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 13px 22px; background: var(--apricot); color: #2C1406; cursor: pointer; }
-.signup .fine { font-size: 13px; color: var(--ink2); margin: 0; }
-.signup .fine a { color: inherit; }
+.preorder { display: grid; gap: 10px; max-width: 460px; justify-items: start; }
+.preorder .lead { font-weight: 650; margin: 0; }
+.btn:focus-visible { outline: 3px solid #2A2018; outline-offset: 2px; }
+.btn { font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 13px 22px; background: var(--apricot); color: #2C1406; cursor: pointer; text-decoration: none; display: inline-block; }
+.preorder .fine { font-size: 13px; color: var(--ink2); margin: 0; }
 
 /* ---------- The story, right under the hero ---------- */
 .why { padding-block: 30px 40px; }
@@ -208,6 +205,7 @@ a { color: var(--accent); }
 .dawn .time { color: #FFE6C8; }
 .dawn h2 { color: #2A1A12; }
 .dawn .free { font-weight: 600; margin-top: 22px; color: #3A2A20; }
+.dawn .preorder .lead { color: #3A2A20; margin: 0; }
 .small-sun { width: 90px; height: 45px; border-radius: 90px 90px 0 0; background: radial-gradient(circle at 50% 100%, #FFF8E2, #FFE9B8 45%, #F2C066 80%); box-shadow: 0 -10px 60px 10px rgba(255, 220, 160, .45); margin-bottom: 22px; }
 footer { padding-block: 36px 50px; font-size: 13px; color: var(--ink2); }
 footer a { color: var(--ink2); display: inline-block; padding-block: 14px; }
@@ -280,11 +278,11 @@ footer .tm { margin: 4px 0 0; max-width: 70ch; }
     </div>
     <div class="hero-grid">
       <p class="lede"><b>A to-do app for ADHD minds.</b> Get everything out of your head, and Soonish decides where to start: one thing for today. Check it off and the sun rises. Nudges stop the moment it’s done.</p>
-      <form id="signup" class="signup" action="https://app.kit.com/forms/10190717/subscriptions" method="post">
-        <label for="email">Coming January 1. Get an email when Soonish is out.</label>
-        <div class="row"><input id="email" type="email" placeholder="you@example.com" name="email_address" autocomplete="email" required><button class="btn" type="submit">Notify me</button></div>
-        <p class="fine">One email at launch. No spam. Unsubscribe any time. <a href="privacy.html#launch-emails">Privacy</a></p>
-      </form>
+      <div class="preorder" id="preorder">
+        <p class="lead">Out January 1. Pre-order free on the App Store.</p>
+        <a class="btn" href="https://apps.apple.com/app/apple-store/id6825419744?pt=129644604&amp;ct=website&amp;mt=8">Pre-order on the App Store</a>
+        <p class="fine">It downloads to your iPhone the day it’s out. Free, with no limits.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -446,11 +444,10 @@ footer .tm { margin: 4px 0 0; max-width: 70ch; }
       <div>
         <div class="small-sun" aria-hidden="true"></div>
         <h2>Start with one. On January 1.</h2>
-        <form class="signup" action="https://app.kit.com/forms/10190717/subscriptions" method="post">
-          <label for="email2">Get an email the day Soonish is out.</label>
-          <div class="row"><input id="email2" type="email" placeholder="you@example.com" name="email_address" autocomplete="email" required><button class="btn" type="submit">Notify me</button></div>
-          <p class="fine" style="color:#4F3A2E">One email at launch. No spam. Unsubscribe any time.</p>
-        </form>
+        <div class="preorder">
+          <p class="lead">Pre-order it free now, and it’s on your iPhone the morning it’s out.</p>
+          <a class="btn" href="https://apps.apple.com/app/apple-store/id6825419744?pt=129644604&amp;ct=website&amp;mt=8">Pre-order on the App Store</a>
+        </div>
         <p class="free">In the app: no account, and nothing is ever sent to us. Free, with no limits. Plus is an optional extra.</p>
       </div>
     </section>
