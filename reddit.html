@@ -8,12 +8,12 @@
   <meta name="apple-itunes-app" content="app-id=6825419744">
   <title>Soonish for Reddit</title>
   <meta name="robots" content="noindex">
-  <meta name="description" content="Soonish, an ADHD-friendly to-do app. Get your Founding member badge and vote on its shape.">
+  <meta name="description" content="Soonish, an ADHD-friendly to-do app. Get your Founding member badge and try the beta.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://getsoonish.co/reddit">
   <meta property="og:site_name" content="Soonish">
   <meta property="og:title" content="Soonish">
-  <meta property="og:description" content="An ADHD-friendly to-do app. Sign up for your Founding member badge and pick its shape.">
+  <meta property="og:description" content="An ADHD-friendly to-do app. Sign up for your Founding member badge.">
   <meta property="og:image" content="https://getsoonish.co/images/social.png?v=20261122b">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.png?v=20261122b" type="image/png">
@@ -33,9 +33,9 @@
     .preorder { display: grid; gap: 10px; max-width: 460px; justify-items: start; margin-top: 18px; }
     .preorder .lead { font-weight: 650; color: var(--ink); margin: 0; }
     .preorder .fine { font-size: 13px; color: var(--ink2); margin: 0; }
+    .btn.quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px rgba(42, 32, 24, .35); }
     .signup .fine { font-size: 13px; color: var(--ink2); margin: 0; }
     .signup .fine a { color: inherit; }
-    .shapes { width: 100%; height: auto; border-radius: 16px; background: #1E1A22; display: block; margin: 8px 0 14px; }
     @media (max-width: 420px) { .signup .row { flex-direction: column; } }
   </style>
 </head>
@@ -53,22 +53,23 @@
   <h1>Hi from Soonish.</h1>
   <p class="lede"><b>A to-do app for ADHD minds.</b> Get everything out of your head, and Soonish picks one thing for today. It goes easy on you on hard days, and it launches January 1.</p>
   <div class="preorder">
-    <p class="lead">Pre-order free on the App Store.</p>
-    <a class="btn" href="https://apps.apple.com/app/apple-store/id6825419744?pt=129644604&amp;ct=reddit&amp;mt=8">Pre-order on the App Store</a>
+    <p class="lead">Try it now, free on TestFlight.</p>
+    <a class="btn" href="https://testflight.apple.com/join/Av94BrPw">Join the beta</a>
+    <p class="fine">You’ll need Apple’s TestFlight app. When Soonish launches, install it from the App Store and your list comes with you.</p>
+  </div>
+  <div class="preorder">
+    <p class="lead">Or pre-order it free on the App Store.</p>
+    <a class="btn quiet" href="https://apps.apple.com/app/apple-store/id6825419744?pt=129644604&amp;ct=reddit&amp;mt=8">Pre-order on the App Store</a>
     <p class="fine">It downloads to your iPhone on January 1. Free, with no limits.</p>
   </div>
 
   <h2>Get your Founding member badge</h2>
-  <p>Sign up here, and your Founding member badge arrives with the launch email on January 1. It’s only for people who found Soonish on Reddit.</p>
+  <p>Sign up here, and your Founding member badge arrives with the launch email on January 1. It’s only for people who found Soonish on Reddit. The badge does something none of the others do. You’ll see it when it’s yours.</p>
   <form class="signup" action="https://app.kit.com/forms/10228830/subscriptions" method="post">
     <label for="email">Your email</label>
     <div class="row"><input id="email" type="email" placeholder="you@example.com" name="email_address" autocomplete="email" required><button class="btn" type="submit">Get my badge</button></div>
     <p class="fine">One email at launch, then your address is deleted. No newsletter. <a href="privacy.html#launch-emails">Privacy</a></p>
   </form>
-
-  <h2>You pick its shape</h2>
-  <img class="shapes" src="images/founder-shapes.png?v=20261122b" alt="Three badge outlines: A, a keystone. B, First light, an arch. C, a heart." width="2000" height="833" loading="lazy">
-  <p>Comment your letter on the Reddit post by December 3. The finished badge does something none of the others do. You’ll see it when it’s yours.</p>
 
   <p><a href="features.html">See everything Soonish can do</a></p>
 
