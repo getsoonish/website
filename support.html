@@ -110,7 +110,7 @@ a { color: var(--accent); }
 .q { padding: 18px 0 22px; border-top: 1px solid var(--rule); scroll-margin-top: 16px; }
 .q:last-child { border-bottom: 1px solid var(--rule); }
 .q h3 { margin: 0 0 10px; font-family: var(--display); font-weight: 700; font-size: clamp(19px, 1.9vw, 22px); line-height: 1.25; color: var(--ink); text-wrap: balance; }
-.q:target h3 { color: var(--accent); }
+.q:target h3, .q.hit h3 { color: var(--accent); }
 .a { color: var(--ink2); max-width: 64ch; }
 .a p { margin: 0 0 12px; }
 .a p:last-child { margin-bottom: 0; }
@@ -497,5 +497,38 @@ footer .tm { max-width: 70ch; margin: 10px auto 0; opacity: .85; }
 })();
 </script>
 
+<script>
+// Jumps land just under the iPhone's status bar, and are checked once more after the scroll in
+// case the page moved while it was scrolling (Dec 6, 2026, like the Features page). The answer
+// jumped to is marked in the accent color.
+(() => {
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:fixed;top:0;height:0;padding-top:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none';
+  document.body.appendChild(probe);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const isTarget = el => el && (el.classList.contains('q') || el.classList.contains('sec'));
+  const anchorOf = el => el.classList.contains('q') ? (el.querySelector('h3') || el) : (el.querySelector('.label') || el);
+  const gap = () => probe.offsetHeight + 18;
+  const go = (el, smooth) => window.scrollTo({ top: Math.max(0, anchorOf(el).getBoundingClientRect().top + scrollY - gap()), behavior: smooth ? 'smooth' : 'auto' });
+  const mark = el => { document.querySelectorAll('.q.hit').forEach(q => q.classList.remove('hit')); if (el.classList.contains('q')) el.classList.add('hit'); };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+    const id = a.getAttribute('href').slice(1); const el = id && document.getElementById(id);
+    if (!isTarget(el)) return;
+    e.preventDefault(); mark(el);
+    go(el, !reduce.matches);
+    history.pushState(null, '', '#' + id);
+    let last = -1, still = 0;
+    const check = () => {
+      const y = scrollY;
+      if (y === last) still++; else { still = 0; last = y; }
+      if (still < 3) return requestAnimationFrame(check);
+      if (Math.abs(anchorOf(el).getBoundingClientRect().top - gap()) > 6) go(el, false);
+    };
+    requestAnimationFrame(check);
+  });
+  addEventListener('load', () => { const el = location.hash && document.getElementById(location.hash.slice(1)); if (isTarget(el)) setTimeout(() => go(el, false), 60); });
+})();
+</script>
 </body>
 </html>
