@@ -1,7 +1,7 @@
 /* Plain text pages (privacy, the sign-up thank-you) in the same look as Home, Features and
    Support: the morning sky at the top, the same header, Bricolage headings and one readable column. */
-@font-face { font-family: "Bricolage Soonish"; src: url("fonts/BricolageGrotesqueSoonish-Heading.ttf") format("truetype"); font-weight: 400 650; font-display: swap; }
-@font-face { font-family: "Bricolage Soonish"; src: url("fonts/BricolageGrotesqueSoonish-Display.ttf") format("truetype"); font-weight: 651 900; font-display: swap; }
+@font-face { font-family: "Bricolage Soonish"; src: url("fonts/BricolageGrotesqueSoonish-Heading.woff2") format("woff2"), url("fonts/BricolageGrotesqueSoonish-Heading.ttf") format("truetype"); font-weight: 400 650; font-display: swap; }
+@font-face { font-family: "Bricolage Soonish"; src: url("fonts/BricolageGrotesqueSoonish-Display.woff2") format("woff2"), url("fonts/BricolageGrotesqueSoonish-Display.ttf") format("truetype"); font-weight: 651 900; font-display: swap; }
 :root {
   --ink: #2A2018;
   --ink2: #655850;

@@ -5,13 +5,13 @@
 
 @font-face {
   font-family: "Bricolage Soonish";
-  src: url("fonts/BricolageGrotesqueSoonish-Display.ttf") format("truetype");
+  src: url("fonts/BricolageGrotesqueSoonish-Display.woff2") format("woff2"), url("fonts/BricolageGrotesqueSoonish-Display.ttf") format("truetype");
   font-weight: 700;
   font-display: swap;
 }
 @font-face {
   font-family: "Bricolage Soonish";
-  src: url("fonts/BricolageGrotesqueSoonish-Heading.ttf") format("truetype");
+  src: url("fonts/BricolageGrotesqueSoonish-Heading.woff2") format("woff2"), url("fonts/BricolageGrotesqueSoonish-Heading.ttf") format("truetype");
   font-weight: 600;
   font-display: swap;
 }
