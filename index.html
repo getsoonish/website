@@ -182,7 +182,8 @@ a { color: var(--accent); }
 .beach { background: linear-gradient(180deg, #1A1724 0, #E9B48A 70px, #F6DDBA 150px, #A9D2CD 151px, #7FB3B5 205px, #9CC3BE 214px, #EED9B6 215px, #F4E6CE 55%, var(--page) 100%); }
 .beach .hour { padding-block: 250px 90px; }
 .beach .hour::before { display: none; }
-.beach .card { background: rgba(255, 249, 238, .9); border-radius: 26px; padding: 30px 32px; box-shadow: 0 20px 50px -30px rgba(60, 40, 20, .4); }
+/* Words sit straight on the sand, like every other section (Dec 6, 2026; was a white card). */
+.beach .card { background: none; padding: 0; }
 
 .dusk { background: linear-gradient(180deg, var(--page) 0%, #F1D6C2 30%, #DDA9A0 70%, #B98A9C 100%); }
 .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 30px; max-width: 600px; align-items: start; }
