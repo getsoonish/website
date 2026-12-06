@@ -139,9 +139,9 @@ footer { padding-block: 50px 40px; font-size: 13px; color: #4F3640; text-align: 
 footer a { color: #4F3640; display: inline-block; padding-block: 14px; }
 footer .tm { max-width: 70ch; margin: 10px auto 0; opacity: .85; }
 
-@media (max-width: 860px) { .intro { grid-template-columns: 1fr; gap: 24px; } }
+@media (max-width: 860px) { .intro { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
 @media (max-width: 760px) {
-  .sec { grid-template-columns: 1fr; padding-block: 32px; }
+  .sec { grid-template-columns: minmax(0, 1fr); padding-block: 32px; }
   .sec::before { display: none; }
   .sec > .label { text-align: left; padding: 0 0 6px; }
   .questions .wrap { columns: 1; }

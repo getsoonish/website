@@ -203,7 +203,7 @@ a { color: var(--accent); }
 .extras b { color: #FFF3E0; }
 .also-line { margin: 34px 0 0; max-width: 60ch; color: #F0E0E4; }
 .also-line a { color: #FFE2C6; font-weight: 700; }
-@media (max-width: 760px) { .extras { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .extras { grid-template-columns: minmax(0, 1fr); } }
 .tag { display: inline-block; font: 700 13px var(--text); letter-spacing: .02em; padding: 3px 10px; border-radius: 999px; background: rgba(255, 236, 214, .18); color: #FFE6C8; margin-bottom: 14px; }
 
 /* What Soonish leaves out, right under the story (Nov 24, 2026, owner): the story's two columns,
@@ -231,14 +231,16 @@ footer a { color: var(--ink2); display: inline-block; padding-block: 14px; }
 footer .tm { margin: 4px 0 0; max-width: 70ch; }
 
 @media (max-width: 760px) {
-  .hero-grid, .why-in { grid-template-columns: 1fr; gap: 26px; }
-  .hour { grid-template-columns: 1fr; padding-block: 52px; }
+  .hero-grid, .why-in { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .hour { grid-template-columns: minmax(0, 1fr); padding-block: 52px; }
+  .hour > * { min-width: 0; }  /* a sideways row of clips no longer widens its section past the screen (Dec 6, 2026) */
   .hour::before { display: none; }
   .time { text-align: left; padding: 0 0 8px; }
-  .split { grid-template-columns: 1fr; }
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .split > * { min-width: 0; }
   .trio { grid-template-columns: 1fr 1fr; }
   .trio .phone:nth-child(3) { grid-column: 1 / -1; width: 50%; justify-self: center; margin-top: 0; }
-  .less li { grid-template-columns: 1fr; gap: 4px; }
+  .less li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .topbar nav { gap: 14px; font-size: 15px; }
   /* A shorter sky and tighter spacing, so the Pre-order button is on the first screen (Dec 6, 2026). */
   .skyband { height: 128px; }

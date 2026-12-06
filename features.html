@@ -105,7 +105,7 @@ a { color: var(--accent); }
 .struggles span::after { content: " \2193"; color: var(--accent); }
 .struggles .also b { font-family: var(--text); font-weight: 600; font-size: 17px; color: var(--ink); }
 @media (max-width: 760px) {
-  .struggles ul { grid-template-columns: 1fr; }
+  .struggles ul { grid-template-columns: minmax(0, 1fr); }
   .struggles li:nth-last-child(2) { border-bottom: 0; }
   .struggles span { font-size: 0; }
   .struggles span::after { font-size: 17px; }
@@ -160,7 +160,7 @@ a { color: var(--accent); }
 @media (max-width: 760px) { .nextline { grid-column: auto; } }
 .next { font: inherit; font-weight: 700; color: var(--accent); background: none; border: 0; padding: 11px 0; cursor: pointer; }
 .night .next, .evening .next { color: #FFE2C6; }
-@media (max-width: 760px) { .stills { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .stills { grid-template-columns: minmax(0, 1fr); } }
 
 /* Night: hard days */
 /* Dawn after the hard days: coming back. */
@@ -203,13 +203,14 @@ footer a { color: #D9CCD2; display: inline-block; padding-block: 14px; }
 footer .tm { max-width: 70ch; margin: 10px auto 0; opacity: .8; }
 
 @media (max-width: 860px) {
-  .split { grid-template-columns: 1fr; }
+  .split { grid-template-columns: minmax(0, 1fr); }
   .split .phone { position: relative; top: auto; max-width: 260px; }
-  .feats.two { grid-template-columns: 1fr; }
+  .feats.two { grid-template-columns: minmax(0, 1fr); }
   .feats.two li:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
 }
 @media (max-width: 760px) {
-  .sec { grid-template-columns: 1fr; padding-block: 48px; }
+  .sec { grid-template-columns: minmax(0, 1fr); padding-block: 48px; }
+  .sec > *, .split > * { min-width: 0; }  /* sideways clip rows stay inside the screen (Dec 6, 2026) */
   .sec::before { display: none; }
   .label { text-align: left; padding: 0 0 8px; }
   .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
