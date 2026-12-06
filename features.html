@@ -189,6 +189,10 @@ a { color: var(--accent); }
 .evening .feats li { border-color: rgba(255, 236, 214, .2); }
 .evening .feats b { color: #FFF6EA; }
 .evening .phone figcaption { color: #F3E4E8; }
+/* Your data follows Plus in the same evening color, into the close (Dec 6, 2026). */
+.evening.tail { background: linear-gradient(180deg, #5E4A6C 0, #3E3050 55%, var(--night) 100%); }
+.evening.tail .sec { padding-block: 40px 80px; }
+.evening.tail h2 { color: #FFF6EA; }
 
 .close { background: linear-gradient(180deg, var(--page) 0, #D9AEA4 60px, #8E6E8C 150px, #2A2238 260px, var(--night) 100%); color: #F3E8DC; }
 .close .in { padding-block: 230px 30px; text-align: center; }
@@ -481,22 +485,6 @@ footer .tm { max-width: 70ch; margin: 10px auto 0; opacity: .8; }
         </ul>
         <p class="footnote">On iPhone 15 Pro or newer and recent iPad models, with Apple Intelligence turned on. Everything stays on your device, and anything you set yourself, like marking a task Important, comes first.</p>
       </div>
-      <p class="nextline"><a class="next" href="#your-data">Next: Your data ↓</a></p>
-      </section>
-    </div>
-  </div>
-  <div class="band" id="your-data">
-    <div class="wrap">
-      <section class="sec">
-      <div class="label">Your data</div>
-      <div>
-        <h2>Your data stays yours.</h2>
-        <ul class="feats two">
-          <li><b>No account.</b> No sign-in, no ads and no tracking. Soonish doesn’t collect anything.</li>
-          <li><b>Backed up to your iCloud Drive.</b> Once a day, so your list comes back if you reinstall. Or save a copy anywhere you like.</li>
-          <li><b>Private thoughts stay private.</b> What you keep from Need a minute opens with Face ID.</li>
-        </ul>
-      </div>
       <p class="nextline"><a class="next" href="#plus">Next: Soonish Plus ↓</a></p>
       </section>
     </div>
@@ -526,6 +514,22 @@ footer .tm { max-width: 70ch; margin: 10px auto 0; opacity: .8; }
         <figure class="phone"><video data-clip muted playsinline preload="none" data-poster="clips/patterns.jpg?v=20261126e" aria-label="Your patterns on Wins: You’re a morning finisher. See why shows when you finish things, hour by hour, then See all your patterns: your longest run, A minute helps you, and Calls are your thing."><source src="clips/patterns.mp4?v=20261126e" type="video/mp4"></video><figcaption>Your patterns.</figcaption></figure>
       </div>
         </div>
+      </div>
+      <p class="nextline"><a class="next" href="#your-data">Next: Your data ↓</a></p>
+      </section>
+    </div>
+  </div>
+  <div class="band evening tail" id="your-data">
+    <div class="wrap">
+      <section class="sec">
+      <div class="label">Your data</div>
+      <div>
+        <h2>Your data stays yours.</h2>
+        <ul class="feats two">
+          <li><b>No account.</b> No sign-in, no ads and no tracking. Soonish doesn’t collect anything.</li>
+          <li><b>Backed up to your iCloud Drive.</b> Once a day, so your list comes back if you reinstall. Or save a copy anywhere you like.</li>
+          <li><b>Private thoughts stay private.</b> What you keep from Need a minute opens with Face ID.</li>
+        </ul>
       </div>
       </section>
     </div>
