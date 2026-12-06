@@ -667,5 +667,42 @@ footer .tm { max-width: 70ch; margin: 10px auto 0; opacity: .8; }
 })();
 </script>
 
+<script>
+// Jumps land on the section's heading (Dec 6, 2026, owner): the list, the Next links and the
+// footer all jump to a section, and the ones with a tall sky above them (night, dawn, evening)
+// used to land with the heading halfway down. This scrolls so the small label sits just under
+// the top of the screen (below the iPhone's status bar), then checks once more after the scroll
+// in case something above moved while it was scrolling.
+(() => {
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:fixed;top:0;height:0;padding-top:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none';
+  document.body.appendChild(probe);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const anchorOf = band => band.querySelector('.label') || band.querySelector('h2') || band;
+  const spot = el => el.getBoundingClientRect().top + scrollY - (probe.offsetHeight + 18);
+  const go = (band, smooth) => window.scrollTo({ top: Math.max(0, spot(anchorOf(band))), behavior: smooth ? 'smooth' : 'auto' });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+    const id = a.getAttribute('href').slice(1); const band = id && document.getElementById(id);
+    if (!band || !band.classList.contains('band')) return;
+    e.preventDefault();
+    const smooth = !reduce.matches;
+    go(band, smooth);
+    history.pushState(null, '', '#' + id);
+    // Settle: if the label isn't where it should be once the scroll is done, put it there.
+    let last = -1, still = 0;
+    const check = () => {
+      const y = scrollY;
+      if (y === last) still++; else { still = 0; last = y; }
+      if (still < 3) return requestAnimationFrame(check);
+      const off = anchorOf(band).getBoundingClientRect().top - (probe.offsetHeight + 18);
+      if (Math.abs(off) > 6) go(band, false);
+    };
+    requestAnimationFrame(check);
+  });
+  // Opening the page with a section in the address (a shared link) lands the same way.
+  addEventListener('load', () => { const b = location.hash && document.getElementById(location.hash.slice(1)); if (b && b.classList.contains('band')) setTimeout(() => go(b, false), 60); });
+})();
+</script>
 </body>
 </html>
