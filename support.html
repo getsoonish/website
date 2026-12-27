@@ -14,7 +14,7 @@
   <meta property="og:site_name" content="Soonish">
   <meta property="og:title" content="Soonish Support">
   <meta property="og:description" content="Help with Soonish, the ADHD-friendly to-do app.">
-  <meta property="og:image" content="https://getsoonish.co/images/social.png?v=20261122b">
+  <meta property="og:image" content="https://getsoonish.co/images/social.png?v=20261227">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The Soonish app icon, and Today with the sun risen over the morning sky.">
@@ -73,7 +73,9 @@ a { color: var(--accent); }
 .skyline svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .skyline .horizon { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; opacity: .22; }
 .skyline .sun { position: absolute; width: 140px; height: 140px; margin: -70px 0 0 -70px; border-radius: 50%;
-  background: radial-gradient(circle closest-side, transparent 29.4%, rgba(255, 255, 255, .75) 29.6% 31.2%, transparent 31.4%), radial-gradient(circle closest-side, #FFF8E2 0 9%, #F5B03F 31.3%, transparent 31.5%), radial-gradient(circle closest-side, transparent 31%, rgba(255, 233, 184, .6) 33%, rgba(247, 201, 135, .22) 60%, transparent 92%); }
+  background: radial-gradient(circle closest-side, transparent 31%, rgba(255, 226, 165, .34) 32.5%, rgba(247, 201, 135, .13) 60%, transparent 92%); }
+/* The disc: the app's sun since Dec 24, 2026, a pale center into gold with no rim. */
+.skyline .sun::after { content: ""; position: absolute; inset: 34.4%; border-radius: 50%; background: radial-gradient(circle farthest-side at 50% 46%, #FFFFDF 0%, #FFFDD8 20%, #FFF1C4 40%, #FDDC9D 60%, #FBC776 80%, #F9BA60 92%, #F5AE50 100%); }
 
 .intro { padding-block: 34px 10px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; }
 .intro h1 { font-family: var(--display); font-weight: 800; font-size: clamp(46px, 7.4vw, 92px); line-height: .95; letter-spacing: -0.035em; margin: 0 0 14px; }
@@ -198,6 +200,7 @@ footer .tm { max-width: 70ch; margin: 10px auto 0; opacity: .85; }
           <li><a href="#whats-the-difference-between-a-day">What’s the difference between a day and a deadline?</a></li>
           <li><a href="#i-gave-a-task-the-wrong">I gave a task the wrong date.</a></li>
           <li><a href="#can-tasks-repeat">Can tasks repeat?</a></li>
+          <li><a href="#what-is-a-routine">What is a routine?</a></li>
           <li><a href="#can-soonish-remind-me-at-a">Can Soonish remind me at a certain time?</a></li>
         </ul>
       </div>
@@ -303,14 +306,22 @@ footer .tm { max-width: 70ch; margin: 10px auto 0; opacity: .85; }
         <h3>Can tasks repeat?</h3>
         <div class="a">
         <p>Yes. Type <q>every day</q>, <q>every weekday</q>, <q>every mon and thu</q>, <q>on tuesdays</q>, <q>weekly</q> or <q>each day this week</q>, or tap <b>•••</b> and choose <b>Repeat</b> to pick the days and an optional last day.</p>
-        <p>Each repeat joins today’s picks on its day. Check it off and the next one waits for its day. Miss a day and it simply moves on: nothing piles up, and nothing counts against you.</p>
+        <p>A repeat without a time can be picked as your one thing on its day. Give it a time, like <q>gym every mon and thu at 6pm</q>, and it becomes a routine instead (see the next question).</p>
+        <p>Check a repeat off and the next one waits for its day. Miss a day and it simply moves on: nothing piles up, and nothing counts against you.</p>
+      </div>
+      </article>
+      <article class="q" id="what-is-a-routine">
+        <h3>What is a routine?</h3>
+        <div class="a">
+        <p>Anything that repeats at a set time, like <q>stretch every day at 9</q>. It sits on Today’s sun path at its time and reminds you then, on days off too. Tap <b>Done</b> on the reminder, or check it off on Today.</p>
+        <p>A routine never takes your one thing. It counts in Wins and as something done that day, and the sunrise stays for your one thing. Want one to be your one thing today? Put it on Today from your Scratchpad.</p>
       </div>
       </article>
       <article class="q" id="can-soonish-remind-me-at-a">
         <h3>Can Soonish remind me at a certain time?</h3>
         <div class="a">
         <p>Yes. Add a time when you type a task (<q>call doctor at 3pm</q>, <q>dentist fri 9:30am</q> or just <q>320p</q>), or tap <b>•••</b>, then <b>Change date</b> and <b>Set time</b>.</p>
-        <p>Then turn on <b>Settings → Nudges → Heads-up for timed tasks</b> and choose 15 minutes, 30 minutes or an hour before. You get one notification, even on a day off, and none if the task is already done.</p>
+        <p>If it repeats and has a time, it’s a routine, and the reminder comes on its own. For a one-time task, turn on <b>Settings → Nudges → Heads-up for timed tasks</b> and choose 15 minutes, 30 minutes or an hour before. You get one notification, even on a day off, and none if the task is already done.</p>
       </div>
       </article>
     </div>
@@ -323,6 +334,7 @@ footer .tm { max-width: 70ch; margin: 10px auto 0; opacity: .85; }
         <h3>How do I take a day off?</h3>
         <div class="a">
         <p>At the top of Today, tap the umbrella and pick the day. Days off never break your streak, and the app stays quiet on them. To skip the same days every week, change <b>Active days</b> in Settings.</p>
+        <p>On a morning with nothing due, Today also offers a me day under your one thing. It’s a day off in one tap.</p>
       </div>
       </article>
       <article class="q" id="can-i-take-a-day-off">
@@ -349,7 +361,7 @@ footer .tm { max-width: 70ch; margin: 10px auto 0; opacity: .85; }
         <h3>How do badges work?</h3>
         <div class="a">
         <p>You earn badges for Steady and Perfect weeks, your best week yet, going above and beyond, doing things you chose yourself, coming back after time away, focus time and milestones. There are once-a-year ones too, for New Year, St. Patrick’s Day, Halloween, Thanksgiving and each new season, and one for your first day off. A week runs Monday to Sunday.</p>
-        <p>They never expire, and days off never cost you one. Find them in Wins: tap one to bring it to the front, and tap it again to see why you earned it.</p>
+        <p>They never expire. A Steady or Perfect week allows two days off; with three or more, and something done on each of the other days, the week earns Well rested. Find them in Wins: tap one to bring it to the front, and tap it again to see why you earned it.</p>
       </div>
       </article>
       <article class="q" id="can-i-share-a-badge">
@@ -374,7 +386,7 @@ footer .tm { max-width: 70ch; margin: 10px auto 0; opacity: .85; }
       <article class="q" id="what-is-soonish-plus">
         <h3>What is Soonish Plus?</h3>
         <div class="a">
-        <p>A few extras on top of Soonish, which stays free. Soonish Plus is an optional subscription, monthly or yearly, each with a 7-day free trial. See the price and start the trial in <b>Settings → Soonish Plus</b>. Cancel any time in your iPhone’s <b>Settings → your name → Subscriptions</b>. If Plus ends, everything you’ve made stays. In January 2027 only, there’s also a Founding lifetime: pay once and keep Plus for good.</p>
+        <p>A few extras on top of Soonish, which stays free. Soonish Plus is an optional subscription, monthly or yearly, each with a 7-day free trial. See the price and start the trial in <b>Settings → Soonish Plus</b>. Cancel any time in the Settings app on your iPhone, under <b>your name → Subscriptions</b>. If Plus ends, everything you’ve made stays. In January 2027 only, there’s also a Founding lifetime: pay once and keep Plus for good.</p>
         <ul>
           <li><b>Today on the Lock Screen and Dynamic Island.</b> It shows up when you open Soonish and today’s picks aren’t all done, and you can check them off right there. The first time, iOS asks to allow Live Activities.</li>
           <li><b>Themes and app icons.</b> Calm colors (Sea glass, Dusk, Rosewood, Brick, Denim), clean ones (Ink, Pearl), brushed metals (Titanium, Gunmetal, Rose gold) and bold ones (Aurora and your own photo), each with a matching icon. Sunrise, the default, is free. Prefer just the color? Turn off Sky details.</li>
