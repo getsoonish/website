@@ -14,13 +14,13 @@
   <meta property="og:site_name" content="Soonish">
   <meta property="og:title" content="Soonish Support">
   <meta property="og:description" content="Help with Soonish, the ADHD-friendly to-do app.">
-  <meta property="og:image" content="https://getsoonish.co/images/social.png?v=20270103">
+  <meta property="og:image" content="https://getsoonish.co/images/social.png?v=20270104">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The Soonish app icon, and Today with the sun risen over the morning sky.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.png?v=20261122b" type="image/png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261122b">
+  <link rel="icon" href="favicon.png?v=20270104" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20270104">
 <style>
 @font-face { font-family: "Bricolage Soonish"; src: url("fonts/BricolageGrotesqueSoonish-Heading.woff2") format("woff2"), url("fonts/BricolageGrotesqueSoonish-Heading.ttf") format("truetype"); font-weight: 400 650; font-display: swap; }
 @font-face { font-family: "Bricolage Soonish"; src: url("fonts/BricolageGrotesqueSoonish-Display.woff2") format("woff2"), url("fonts/BricolageGrotesqueSoonish-Display.ttf") format("truetype"); font-weight: 651 900; font-display: swap; }
@@ -71,11 +71,13 @@ a { color: var(--accent); }
 
 .skyline { position: relative; height: clamp(100px, 12vw, 140px); max-width: 1180px; margin: 0 auto; color: var(--ink); clip-path: inset(-400px -300px 0 -300px); }
 .skyline svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#trail { vector-effect: non-scaling-stroke; }
+.shade { stroke: rgba(140, 84, 5, .28); stroke-width: 3.2; } .gold { stroke: url(#gold); stroke-width: 2.6; } .shine { stroke: rgba(255, 245, 184, .9); stroke-width: .8; }
 .skyline .horizon { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; opacity: .22; }
-.skyline .sun { position: absolute; width: 140px; height: 140px; margin: -70px 0 0 -70px; border-radius: 50%;
-  background: radial-gradient(circle closest-side, transparent 31%, rgba(255, 226, 165, .34) 32.5%, rgba(247, 201, 135, .13) 60%, transparent 92%); }
-/* The disc: the app's sun since Dec 24, 2026, a pale center into gold with no rim. */
-.skyline .sun::after { content: ""; position: absolute; inset: 34.4%; border-radius: 50%; background: radial-gradient(circle farthest-side at 50% 46%, #FFFFDF 0%, #FFFDD8 20%, #FFF1C4 40%, #FDDC9D 60%, #FBC776 80%, #F9BA60 92%, #F5AE50 100%); }
+/* The app's sun (1.0.4): its own picture, with the light around it drawn by sun.js. Without that, a plain glow. */
+.skyline .sun { --sun: clamp(48px, 4.6vw, 62px); position: absolute; width: calc(var(--sun) * 2.8); height: calc(var(--sun) * 2.8); margin: calc(var(--sun) * -1.4) 0 0 calc(var(--sun) * -1.4); border-radius: 50%; }
+.skyline .sun:not(.live) { background: radial-gradient(circle closest-side, transparent 33%, rgba(255, 226, 165, .34) 36%, rgba(247, 201, 135, .13) 60%, transparent 92%); }
+.skyline .sun img { position: absolute; left: 50%; top: 50%; width: var(--sun); height: var(--sun); margin: calc(var(--sun) / -2) 0 0 calc(var(--sun) / -2); max-width: none; }
 
 .intro { padding-block: 34px 10px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; }
 .intro h1 { font-family: var(--display); font-weight: 800; font-size: clamp(46px, 7.4vw, 92px); line-height: .95; letter-spacing: -0.035em; margin: 0 0 14px; }
@@ -155,16 +157,18 @@ footer .tm { max-width: 70ch; margin: 10px auto 0; opacity: .85; }
 <div class="top">
   <div class="wrap">
     <header class="topbar">
-      <a class="brand" href="./"><img src="images/icon.png?v=20261122b" alt="" width="32" height="32">Soonish™</a>
+      <a class="brand" href="./"><img src="images/icon.png?v=20270104" alt="" width="32" height="32">Soonish™</a>
       <nav><a href="./">Home</a><a href="features.html">Features</a><a href="support.html" aria-current="page">Support</a></nav>
     </header>
   </div>
   <div class="skyline" aria-hidden="true">
     <svg viewBox="0 0 1000 200" preserveAspectRatio="none">
       <path id="ahead" d="M -10 200 Q 500 -30 1010 200" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-      <path id="trail" fill="none" stroke="#E88C29" stroke-opacity=".95" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      <defs><linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="231" y2="0"><stop offset="0" stop-color="#D6990F"/><stop offset="1" stop-color="#F5C229"/></linearGradient><path id="trail" d=""/></defs>
+      <!-- The app's gold thread: a soft shade under it, the gold, and a fine light along its top. -->
+      <g fill="none" stroke-linecap="round"><use href="#trail" y="1" class="shade"/><use href="#trail" class="gold"/><use href="#trail" y="-.5" class="shine"/></g>
     </svg>
-    <div class="sun" id="sun"></div>
+    <div class="sun" id="sun"><img src="images/sun.png?v=20261230" alt="" width="62" height="62"></div>
     <div class="horizon"></div>
   </div>
   <div class="wrap">
@@ -286,7 +290,7 @@ footer .tm { max-width: 70ch; margin: 10px auto 0; opacity: .85; }
       <article class="q" id="how-do-i-put-a-task">
         <h3>How do I put a task on a certain day?</h3>
         <div class="a">
-        <p>Just type the day anywhere in the line: <q>call mom tomorrow</q>, <q>dentist fri</q>, <q>rent oct 30</q> or <q>10/30</q>. The task waits in the Scratchpad and joins today’s picks that morning. <q>this weekend</q> means Saturday, and <q>next fri</q> means Friday of next week.</p>
+        <p>Just type the day anywhere in the line: <q>call mom tomorrow</q>, <q>dentist fri</q>, <q>rent oct 30</q> or <q>10/30</q>. The task waits in the Scratchpad and joins today’s picks that morning. <q>this weekend</q> means Saturday, and <q>next fri</q> means Friday of next week. Short works too: <q>sat</q>, <q>sun</q>, <q>weds</q> or <q>tmw</q>.</p>
         <p>You can also tap <b>•••</b> on a task and choose <b>Set a date</b>.</p>
       </div>
       </article>
@@ -305,7 +309,7 @@ footer .tm { max-width: 70ch; margin: 10px auto 0; opacity: .85; }
       <article class="q" id="can-tasks-repeat">
         <h3>Can tasks repeat?</h3>
         <div class="a">
-        <p>Yes. Type <q>every day</q>, <q>every weekday</q>, <q>every mon and thu</q>, <q>on tuesdays</q>, <q>weekly</q> or <q>each day this week</q>, or tap <b>•••</b> and choose <b>Repeat</b> to pick the days and an optional last day.</p>
+        <p>Yes. Type <q>every day</q>, <q>every weekday</q>, <q>every mon and thu</q>, <q>on tuesdays</q>, <q>weekly</q>, <q>every other week</q>, <q>every month on the 1st</q>, <q>every year on march 12</q> or <q>each day this week</q>, or tap <b>•••</b> and choose <b>Repeat</b> to pick the days and an optional last day.</p>
         <p>A repeat without a time can be picked as your one thing on its day. Give it a time, like <q>gym every mon and thu at 6pm</q>, and it becomes a routine instead (see the next question).</p>
         <p>Check a repeat off and the next one waits for its day. Miss a day and it simply moves on: nothing piles up, and nothing counts against you.</p>
       </div>
@@ -361,7 +365,7 @@ footer .tm { max-width: 70ch; margin: 10px auto 0; opacity: .85; }
         <h3>How do badges work?</h3>
         <div class="a">
         <p>You earn badges for Steady and Perfect weeks, your best week yet, going above and beyond, doing things you chose yourself, coming back after time away, focus time and milestones. There are once-a-year ones too, for New Year, St. Patrick’s Day, Halloween, Thanksgiving and each new season, and one for your first day off. A week runs Monday to Sunday.</p>
-        <p>They never expire. A Steady or Perfect week allows two days off; with three or more, and something done on each of the other days, the week earns Well rested. Find them in Wins: tap one to bring it to the front, and tap it again to see why you earned it.</p>
+        <p>They never expire. A Steady or Perfect week allows two days off (one, if you only use Soonish two or three days a week); with three or more, and something done on each of the other days, the week earns Well rested. Find them in Wins: tap one to bring it to the front, and tap it again to see why you earned it.</p>
       </div>
       </article>
       <article class="q" id="can-i-share-a-badge">
@@ -415,6 +419,7 @@ footer .tm { max-width: 70ch; margin: 10px auto 0; opacity: .85; }
           <li>On your Mac, add to the Soonish list, or say <q>Hey Siri, add call the dentist to my Soonish list.</q> Your Apple Watch and iPad work too.</li>
           <li>Open Soonish on your iPhone. Each item lands in your Scratchpad with its day, time and notes. A link in the notes becomes the task’s link.</li>
         </ol>
+        <p>Soonish waits until you’ve left an item alone for 30 seconds before moving it, so you have time to finish writing it on your Mac. Once it’s in your Scratchpad, make any changes in Soonish.</p>
         <p>It’s a one-way inbox: once an item is in Soonish, it’s removed from Reminders. Subtasks, images, flags, tags and the URL field don’t come across, since Apple doesn’t share them with other apps, so put a link in the notes instead. If something doesn’t show up, give iCloud a minute, then switch away from Soonish and back.</p>
       </div>
       </article>
@@ -483,6 +488,7 @@ footer .tm { max-width: 70ch; margin: 10px auto 0; opacity: .85; }
   </div>
 </div>
 
+<script src="sun.js?v=20270104"></script>
 <script>
 (() => {
   const band = document.querySelector('.skyline'), sun = document.getElementById('sun'), trail = document.getElementById('trail');
@@ -490,7 +496,9 @@ footer .tm { max-width: 70ch; margin: 10px auto 0; opacity: .85; }
   const pt = s => { const u = 1 - s; return { x: u*u*P0.x + 2*u*s*C.x + s*s*P1.x, y: u*u*P0.y + 2*u*s*C.y + s*s*P1.y }; };
   const draw = () => { const p = pt(t); sun.style.left = p.x / 1000 * band.clientWidth + 'px'; sun.style.top = p.y / 200 * band.clientHeight + 'px';
     let d = ''; for (let i = 0; i <= 30; i++) { const q = pt(t * i / 30); d += (i ? ' L ' : 'M ') + q.x.toFixed(1) + ' ' + q.y.toFixed(1); } trail.setAttribute('d', d); { const ah = document.getElementById('ahead'); if (ah) { let a = ''; for (let i = 0; i <= 30; i++) { const q = pt(t + (1 - t) * i / 30); a += (i ? ' L ' : 'M ') + q.x.toFixed(1) + ' ' + q.y.toFixed(1); } ah.setAttribute('d', a); } } };
-  draw(); addEventListener('resize', draw);
+  const light = window.SoonishSun && SoonishSun.rest(sun, () => sun.clientWidth / 5.6);
+  const place = () => { draw(); if (light) light.rise(1, band.clientHeight * (1 - pt(t).y / 200)); };
+  place(); addEventListener('resize', place);
 
   // Back to the questions: the Top button shows once the list at the top has scrolled out of view.
   (() => {

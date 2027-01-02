@@ -14,13 +14,13 @@
   <meta property="og:site_name" content="Soonish">
   <meta property="og:title" content="Soonish">
   <meta property="og:description" content="Built for ADHD brains, for anyone who freezes at long lists. It picks one thing for today, nudges you gently, then goes quiet.">
-  <meta property="og:image" content="https://getsoonish.co/images/social.png?v=20270103">
+  <meta property="og:image" content="https://getsoonish.co/images/social.png?v=20270104">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The Soonish app icon, and Today with the sun risen over the morning sky.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.png?v=20261122b" type="image/png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261122b">
+  <link rel="icon" href="favicon.png?v=20270104" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20270104">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -80,8 +80,6 @@ a { color: var(--accent); }
 /* ---------- Hero: Today at 9:41 ---------- */
 .hero { position: relative; margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px);
   background: linear-gradient(180deg, #E6B98C 0%, #EBCBA6 16%, #F1DCC3 30%, var(--page) 46%); }
-.hero.warm::after { content: ""; position: absolute; inset: 0 0 40% 0; pointer-events: none; background: radial-gradient(70% 90% at var(--sx, 30%) 40%, rgba(255, 214, 150, .55), transparent 70%); animation: warm 2.6s ease-out forwards; }
-@keyframes warm { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; } }
 .topbar { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding-block: 18px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 20px; color: var(--ink); text-decoration: none; }
 .brand img { width: 32px; height: 32px; border-radius: 7.5px; display: block; box-shadow: 0 1px 2px rgba(80, 40, 10, .18); }
@@ -90,19 +88,16 @@ a { color: var(--accent); }
 
 .skyband { position: relative; height: clamp(210px, 28vw, 320px); color: var(--ink); max-width: 1180px; margin: 0 auto; clip-path: inset(-600px -300px 0 -300px); }
 .arcsvg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#trail { vector-effect: non-scaling-stroke; }
+.shade { stroke: rgba(140, 84, 5, .28); stroke-width: 3.2; } .gold { stroke: url(#gold); stroke-width: 2.6; } .shine { stroke: rgba(255, 245, 184, .9); stroke-width: .8; }
 .lab { position: absolute; bottom: 10px; font: 600 13px var(--text); color: var(--ink2); }
 .l6 { left: max(20px, env(safe-area-inset-left, 0px)); } .l10 { right: max(20px, env(safe-area-inset-right, 0px)); }
 .horizon { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; opacity: .22; }
-#sun { position: absolute; left: 0; top: 0; width: 170px; height: 170px; margin: -85px 0 0 -85px; will-change: transform; }
-#sun svg { position: relative; }
-/* The app's sun since Dec 24, 2026: a pale center into gold, no rim and half the glow at rest.
-   The bright heart and the full glow show only while it bursts. */
-#sun .halo { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle closest-side, rgba(255, 226, 165, .72) 35.5%, rgba(247, 201, 135, .28) 58%, transparent 88%); transform: scale(1); opacity: .5; }
-#sun #heartdisc { opacity: .08; }
-#sun.swell .halo { animation: swell 2.4s ease-out; }
-#sun.swell #heartdisc { animation: blaze 2.4s ease-out; }
-@keyframes swell { 0% { transform: scale(1); opacity: .5; } 22% { transform: scale(2.1); opacity: 1; } 100% { transform: scale(1); opacity: .5; } }
-@keyframes blaze { 0% { opacity: .08; } 22% { opacity: 1; } 100% { opacity: .08; } }
+#sun { position: absolute; left: 0; top: 0; --sun: clamp(60px, 6.4vw, 92px); width: calc(var(--sun) * 2.8); height: calc(var(--sun) * 2.8); margin: calc(var(--sun) * -1.4) 0 0 calc(var(--sun) * -1.4); will-change: transform; }
+/* The app's sun (1.0.4): its own picture, with the light around it drawn by sun.js. Without that, a plain glow. */
+#sun .halo { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle closest-side, rgba(255, 226, 165, .72) 35.5%, rgba(247, 201, 135, .28) 58%, transparent 88%); opacity: .6; }
+#sun.live .halo { display: none; }
+#sun img { position: absolute; left: 50%; top: 50%; width: var(--sun); height: var(--sun); margin: calc(var(--sun) / -2) 0 0 calc(var(--sun) / -2); max-width: none; }
 
 .kicker { margin: 30px 0 6px; font-size: 15px; color: var(--ink2); }
 .onething { position: relative; display: flex; gap: clamp(14px, 2vw, 26px); align-items: flex-start; }
@@ -126,19 +121,6 @@ a { color: var(--accent); }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; padding-block: 34px 56px; }
 .hero .lede { font-size: clamp(18px, 1.6vw, 21px); color: var(--ink2); max-width: 36ch; margin: 0; }
 .hero .lede b { color: var(--ink); font-weight: 650; }
-
-/* The sunrise moment, over the whole page like the app's: long beams, rings, then they fade. */
-.burst { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
-.burst .beams { position: absolute; width: 2400px; height: 2400px; margin: -1200px 0 0 -1200px; border-radius: 50%;
-  background: repeating-conic-gradient(from 6deg, rgba(255, 226, 160, .55) 0deg 2.2deg, transparent 2.2deg 15deg);
-  -webkit-mask: radial-gradient(circle, transparent 3%, #000 5%, rgba(0,0,0,.5) 30%, transparent 55%); mask: radial-gradient(circle, transparent 3%, #000 5%, rgba(0,0,0,.5) 30%, transparent 55%);
-  animation: beams 2.6s cubic-bezier(.2,.7,.2,1) forwards; }
-@keyframes beams { 0% { opacity: 0; transform: scale(.25) rotate(0deg); } 18% { opacity: 1; } 55% { opacity: .85; } 100% { opacity: 0; transform: scale(1) rotate(9deg); } }
-.burst .ring { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 2px solid rgba(255, 220, 150, .9); box-shadow: 0 0 22px rgba(255, 210, 140, .6); animation: ring 1.8s ease-out forwards; }
-.burst .ring.two { animation-delay: .25s; opacity: 0; }
-@keyframes ring { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(9); opacity: 0; } }
-.mote { position: fixed; z-index: 41; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle, #FFF8E2, #FFE9B8 50%, rgba(242, 192, 102, 0)); box-shadow: 0 0 20px 7px rgba(255, 220, 150, .75); }
 
 .preorder { display: grid; gap: 10px; max-width: 460px; justify-items: start; }
 .preorder .lead { font-weight: 650; margin: 0; }
@@ -181,7 +163,7 @@ a { color: var(--accent); }
 .night .time { color: #E8B48C; }
 .night .hour p { color: #CFC0C4; }
 .night .hour p b { color: #FFF3E0; }
-.moon { width: 72px; height: 72px; border-radius: 50%; background: radial-gradient(circle at 30% 34%, rgba(146,136,118,.3) 0 4%, rgba(146,136,118,.14) 8%, transparent 12%), radial-gradient(circle at 57% 27%, rgba(146,136,118,.22) 0 3%, transparent 7%), radial-gradient(24% 17% at 63% 61%, rgba(138,128,110,.45), transparent), radial-gradient(15% 12% at 35% 67%, rgba(138,128,110,.38), transparent), radial-gradient(circle at 75% 43%, rgba(146,136,118,.2) 0 2%, transparent 6%), radial-gradient(circle at 45% 47%, rgba(156,146,126,.16) 0 3%, transparent 8%), radial-gradient(circle at 38% 36%, #FFFBF0, #EEE5D0 55%, #CBBFA3); box-shadow: inset -10px -8px 16px rgba(40, 30, 60, .38), 0 0 60px 18px rgba(255, 240, 210, .18); margin-bottom: 26px; }
+.moon { width: 72px; height: 72px; border-radius: 50%; background: url(images/moon.png?v=20270104) center / 100%; box-shadow: inset -10px -8px 16px rgba(40, 30, 60, .38), 0 0 60px 18px rgba(255, 240, 210, .18); margin-bottom: 26px; }
 .night .phone video { border-color: #0D0B12; }
 
 .beach { background: linear-gradient(180deg, #1A1724 0, #E9B48A 70px, #F6DDBA 150px, #A9D2CD 151px, #7FB3B5 205px, #9CC3BE 214px, #EED9B6 215px, #F4E6CE 55%, var(--page) 100%); }
@@ -283,22 +265,21 @@ footer .tm { margin: 4px 0 0; max-width: 70ch; }
 <section class="hero" id="hero">
   <div class="wrap">
     <header class="topbar">
-      <a class="brand" href="./"><img src="images/icon.png?v=20261122b" alt="" width="32" height="32">Soonish™</a>
+      <a class="brand" href="./"><img src="images/icon.png?v=20270104" alt="" width="32" height="32">Soonish™</a>
       <nav><a href="features.html">Features</a><a href="support.html">Support</a></nav>
     </header>
   </div>
   <div class="skyband" aria-hidden="true">
     <svg class="arcsvg" viewBox="0 0 1000 300" preserveAspectRatio="none">
       <path id="ahead" d="M -10 300 Q 500 -40 1010 300" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-      <path id="trail" d="" fill="none" stroke="#E88C29" stroke-opacity=".95" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      <defs><linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="231" y2="0"><stop offset="0" stop-color="#D6990F"/><stop offset="1" stop-color="#F5C229"/></linearGradient><path id="trail" d=""/></defs>
+      <!-- The app's gold thread: a soft shade under it, the gold, and a fine light along its top. -->
+      <g fill="none" stroke-linecap="round"><use href="#trail" y="1" class="shade"/><use href="#trail" class="gold"/><use href="#trail" y="-.5" class="shine"/></g>
     </svg>
     <span class="lab l6">6 AM</span><span class="lab l10">10 PM</span>
     <div id="sun">
       <div class="halo"></div>
-      <svg viewBox="-85 -85 170 170" width="170" height="170">
-        <defs><radialGradient id="disc" cx=".5" cy=".46" r=".54"><stop offset="0" stop-color="#FFFFDF"/><stop offset="0.2" stop-color="#FFFDD8"/><stop offset="0.4" stop-color="#FFF1C4"/><stop offset="0.6" stop-color="#FDDC9D"/><stop offset="0.8" stop-color="#FBC776"/><stop offset="0.92" stop-color="#F9BA60"/><stop offset="1" stop-color="#F5AE50"/></radialGradient><radialGradient id="heart" cx=".5" cy=".45" r=".36"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
-        <circle r="30" fill="url(#disc)"/><circle id="heartdisc" r="30" fill="url(#heart)"/>
-      </svg>
+      <img src="images/sun.png?v=20261230" alt="" width="92" height="92">
     </div>
     <div class="horizon"></div>
   </div>
@@ -374,7 +355,7 @@ footer .tm { margin: 4px 0 0; max-width: 70ch; }
         <p><b>Check it off and the sun rises</b> on its path from 6 AM to 10 PM. Your calendar sits on that path too, and so do routines like “stretch every day at 9”, each with its own reminder.</p>
         <p>When one a day feels easy, it asks if you’d like two. Never more than three.</p>
       </div>
-      <figure class="phone"><video data-clip muted playsinline preload="none" data-poster="clips/sunrise.jpg?v=20270103" aria-label="Today: Call the dentist is checked off, a small light flies up and the sun rises with its rays."><source src="clips/sunrise.mp4?v=20270103" type="video/mp4"></video></figure>
+      <figure class="phone"><video data-clip muted playsinline preload="none" data-poster="clips/sunrise.jpg?v=20270104" aria-label="Today: Call the dentist is checked off, a small light flies up and the sun rises with its rays."><source src="clips/sunrise.mp4?v=20270104" type="video/mp4"></video></figure>
     </div>
   </section>
 
@@ -385,8 +366,8 @@ footer .tm { margin: 4px 0 0; max-width: 70ch; }
         <p>Not feeling today’s pick? Trade it for another, and undo if you change your mind.</p>
         <p>Done already? You don’t have to stop. One more, then another, as many as you like. It all counts.</p>
         <div class="duo" data-clips>
-          <figure class="phone"><video data-clip muted playsinline preload="none" data-poster="clips/swap-sun.jpg?v=20270103" aria-label="Today: Call the dentist is swapped for Email Sam about Friday. Email Sam is checked off, a small light flies up, and the sun rises with its rays."><source src="clips/swap-sun.mp4?v=20270103" type="video/mp4"></video><figcaption>Swap it.</figcaption></figure>
-          <figure class="phone"><video data-clip muted playsinline preload="none" data-poster="clips/keep-going.jpg?v=20270103d" aria-label="Call the dentist is checked off and the sun rises. Keep going brings Call mom, it’s checked off, and Today says One more done. Nice going. A One more link is there for anyone who wants to keep going."><source src="clips/keep-going.mp4?v=20270103d" type="video/mp4"></video><figcaption>Or keep going.</figcaption></figure>
+          <figure class="phone"><video data-clip muted playsinline preload="none" data-poster="clips/swap-sun.jpg?v=20270104" aria-label="Today: Call the dentist is swapped for Email Sam about Friday. Email Sam is checked off, a small light flies up, and the sun rises with its rays."><source src="clips/swap-sun.mp4?v=20270104" type="video/mp4"></video><figcaption>Swap it.</figcaption></figure>
+          <figure class="phone"><video data-clip muted playsinline preload="none" data-poster="clips/keep-going.jpg?v=20270104" aria-label="Call the dentist is checked off and the sun rises. Keep going brings Call mom, it’s checked off, and Today says One more done. Nice going. A One more link is there for anyone who wants to keep going."><source src="clips/keep-going.mp4?v=20270104" type="video/mp4"></video><figcaption>Or keep going.</figcaption></figure>
         </div>
       </div>
     </section>
@@ -398,9 +379,9 @@ footer .tm { margin: 4px 0 0; max-width: 70ch; }
         <h2>Just type it. Soonish sorts it.</h2>
         <p>No folders to choose, no priorities to set. Write it the way you’d say it, and Soonish reads the day and time.</p>
         <p class="typed"><span>haircut <em>tuesday at noon</em></span><span>pay bills <em>friday</em></span><span>water plants <em>every sunday</em></span></p>
-        <p>Anything without a date sorts itself too: calls with calls, errands with errands.</p>
+        <p>Anything without a date waits in its own folder, with the important ones first.</p>
       </div>
-      <figure class="phone"><video data-clip muted playsinline preload="none" data-poster="clips/dates.jpg?v=20270101" aria-label="The Scratchpad: Haircut tuesday at noon is typed, the line under it says Added to Next 7 days: Haircut, for Tuesday, Dec 29, and Next 7 days opens with Haircut glowing beside Tue, Dec 29, 12pm."><source src="clips/dates.mp4?v=20270101" type="video/mp4"></video></figure>
+      <figure class="phone"><video data-clip muted playsinline preload="none" data-poster="clips/dates.jpg?v=20270104" aria-label="The Scratchpad: Haircut tuesday at noon is typed, the line under it says Added to Next 7 days: Haircut, for Tuesday, Jan 5, and Next 7 days opens with Haircut glowing beside Tue, Jan 5, 12pm."><source src="clips/dates.mp4?v=20270104" type="video/mp4"></video></figure>
     </div>
   </section>
 </div>
@@ -414,9 +395,9 @@ footer .tm { margin: 4px 0 0; max-width: 70ch; }
           <div class="moon" aria-hidden="true"></div>
           <h2>When it’s a lot, take a minute.</h2>
           <p>One tap and the day turns to night. Everything else is hidden.</p>
-          <p><b>Three slow breaths</b> with the moon over a lake, <b>a 2-minute reset</b>, or <b>Clear my head</b>, where you write it all out and let it go, or keep it locked away.</p>
+          <p><b>Three slow breaths</b> with the moon over the water, <b>a 2-minute reset</b>, or <b>Clear my head</b>, where you write it all out and let it go, or keep it locked away.</p>
         </div>
-        <figure class="phone"><video data-clip muted playsinline preload="none" data-poster="clips/need-a-minute.jpg?v=20270103b" aria-label="Need a minute: Today’s sky darkens as the sun sets into the water, the moon rises and the stars come out, and Three slow breaths begins: Breathe in, Breathe out, with the moonlight shimmering on the lake."><source src="clips/need-a-minute.mp4?v=20270103b" type="video/mp4"></video></figure>
+        <figure class="phone"><video data-clip muted playsinline preload="none" data-poster="clips/need-a-minute.jpg?v=20270104" aria-label="Need a minute: Today’s sky darkens as the sun sets into the water, the moon rises and the stars come out, and Three slow breaths begins: Breathe in, Breathe out, with the moonlight shimmering on the lake."><source src="clips/need-a-minute.mp4?v=20270104" type="video/mp4"></video></figure>
       </div>
     </section>
   </div>
@@ -431,7 +412,7 @@ footer .tm { margin: 4px 0 0; max-width: 70ch; }
           <h2>Take a day off. Your streak is safe.</h2>
           <p>Tap the umbrella, pick the day, and a wave rolls in. Soonish stays quiet that day, and your week stays whole. On a morning with nothing due, a small line under your one thing offers a me day too.</p>
         </div>
-        <figure class="phone"><video data-clip muted playsinline preload="none" data-poster="clips/day-off.jpg?v=20270103" aria-label="Take a day off: the umbrella opens on a beach. Today is tapped, a wave washes up, and it says Today’s yours. Today then shows the beach and You’re off today."><source src="clips/day-off.mp4?v=20270103" type="video/mp4"></video></figure>
+        <figure class="phone"><video data-clip muted playsinline preload="none" data-poster="clips/day-off.jpg?v=20270104" aria-label="Take a day off: the umbrella opens on a beach. Today is tapped, a wave washes up, and it says Today’s yours. Today then shows the beach and You’re off today."><source src="clips/day-off.mp4?v=20270104" type="video/mp4"></video></figure>
       </div>
     </section>
   </div>
@@ -445,9 +426,9 @@ footer .tm { margin: 4px 0 0; max-width: 70ch; }
         <h2>Feel every win.</h2>
         <p>Badges for steady weeks, focus hours and fresh starts, each with its own moment, kept on a shelf of constellations. Wins counts everything you’ve done since you started, and it only goes up.</p>
         <div class="trio" data-clips data-rate="1.2">
-          <figure class="phone"><video data-clip muted playsinline preload="none" data-poster="clips/sunrise-badge.jpg?v=20270103b" aria-label="The one thing is checked off, the sun rises, then a Steady week badge arrives with the sun rising behind it."><source src="clips/sunrise-badge.mp4?v=20270103b" type="video/mp4"></video><figcaption>A Steady week.</figcaption></figure>
-          <figure class="phone"><video data-clip muted playsinline preload="none" data-poster="clips/shelf.jpg?v=20270103b" aria-label="Wins to Your accomplishments: the sun sets into a night sky of constellations. Milestones is tapped, and the 50 things done badge opens while lanterns rise and spell 50."><source src="clips/shelf.mp4?v=20270103b" type="video/mp4"></video><figcaption>Your accomplishments.</figcaption></figure>
-          <figure class="phone"><video data-clip muted playsinline preload="none" data-poster="clips/progress.jpg?v=20270103c" aria-label="Wins: the total counts up from 69 to 78, and this week's bar climbs by nine."><source src="clips/progress.mp4?v=20270103c" type="video/mp4"></video><figcaption>Wins only go up.</figcaption></figure>
+          <figure class="phone"><video data-clip muted playsinline preload="none" data-poster="clips/sunrise-badge.jpg?v=20270104" aria-label="The one thing is checked off, the sun rises, then a Steady week badge arrives with the sun rising behind it."><source src="clips/sunrise-badge.mp4?v=20270104" type="video/mp4"></video><figcaption>A Steady week.</figcaption></figure>
+          <figure class="phone"><video data-clip muted playsinline preload="none" data-poster="clips/shelf.jpg?v=20270104" aria-label="Wins to Your accomplishments: the sun sets into a night sky of constellations. Milestones is tapped, and the 50 things done badge opens while lanterns rise and spell 50."><source src="clips/shelf.mp4?v=20270104" type="video/mp4"></video><figcaption>Your accomplishments.</figcaption></figure>
+          <figure class="phone"><video data-clip muted playsinline preload="none" data-poster="clips/progress.jpg?v=20270104" aria-label="Wins: the total counts up from 69 to 78, with +9 since you last looked under it."><source src="clips/progress.mp4?v=20270104" type="video/mp4"></video><figcaption>Wins only go up.</figcaption></figure>
         </div>
         <p class="lots">Simple on purpose. There’s a lot underneath.<br><a href="features.html">See everything Soonish can do →</a></p>
       </div>
@@ -464,9 +445,9 @@ footer .tm { margin: 4px 0 0; max-width: 70ch; }
         <h2 style="color:#FFF3E0">Soonish Plus.</h2>
         <p>Everything above is free, with no limits. Plus adds a few extras on top: tiny first steps for a task that feels too big, your strengths in how you get things done, and themes that change the whole sky.</p>
         <div class="trio" data-clips data-rate="1.2">
-          <figure class="phone"><video data-clip muted playsinline preload="none" data-poster="clips/break-it-down.jpg?v=20270103e" aria-label="Break it down from Today: Call the dentist becomes three small first steps, and one is swapped for another. On Today, each step is checked off with Step done, then Call the dentist is checked off and the sun rises."><source src="clips/break-it-down.mp4?v=20270103e" type="video/mp4"></video><figcaption>Break it down, on iPhone models with Apple Intelligence.</figcaption></figure>
-          <figure class="phone"><video data-clip muted playsinline preload="none" data-poster="clips/patterns.jpg?v=20270103e" aria-label="Your strengths on Wins: Tuesdays are your strongest day. Change lists the others by name, then See all your strengths scrolls through them all, each with its own chart."><source src="clips/patterns.mp4?v=20270103e" type="video/mp4"></video><figcaption>Your strengths.</figcaption></figure>
-          <figure class="phone"><video data-clip muted playsinline preload="none" data-poster="clips/themes.jpg?v=20270103c" aria-label="Today in nine themes that move: Sunrise, Sea glass with its sea, Rosewood with drifting petals, Denim with clouds, Brick with hills and haze, Ink with a fountain pen and its drops, Pearl with a passing shimmer, Aurora with northern lights, then Dusk, whose stars twinkle, where Call the dentist is checked off and the sun rises."><source src="clips/themes.mp4?v=20270103c" type="video/mp4"></video><figcaption>13 themes in all, each with its own sky: calm colors, clean and professional ones, brushed metals and bold ones like your own photo. Prefer just the color? Turn off sky details.</figcaption></figure>
+          <figure class="phone"><video data-clip muted playsinline preload="none" data-poster="clips/break-it-down.jpg?v=20270104" aria-label="Break it down from Today: Call the dentist becomes three small first steps, and one is swapped for another. On Today, each step is checked off with Step done, then Call the dentist is checked off and the sun rises."><source src="clips/break-it-down.mp4?v=20270104" type="video/mp4"></video><figcaption>Break it down, on iPhone models with Apple Intelligence.</figcaption></figure>
+          <figure class="phone"><video data-clip muted playsinline preload="none" data-poster="clips/patterns.jpg?v=20270104" aria-label="Your strengths on Wins: Tuesdays are your strongest day opens on a page of its own, where the week rises out of the clouds as a gold ridge with Tuesday at its peak. All your strengths lists nine, then Your longest run: 20 days climbs the same way."><source src="clips/patterns.mp4?v=20270104" type="video/mp4"></video><figcaption>Your strengths.</figcaption></figure>
+          <figure class="phone"><video data-clip muted playsinline preload="none" data-poster="clips/themes.jpg?v=20270104" aria-label="Today in nine themes that move: Sunrise, Sea glass with its sea, Rosewood with drifting petals, Denim with clouds, Brick with hills and haze, Ink with a fountain pen and its drops, Pearl with a passing shimmer, Dusk with twinkling stars, then Aurora, where Call the dentist is checked off and the sun rises in front of the northern lights."><source src="clips/themes.mp4?v=20270104" type="video/mp4"></video><figcaption>13 themes in all, each with its own sky: calm colors, clean and professional ones, brushed metals and bold ones like your own photo. Prefer just the color? Turn off sky details.</figcaption></figure>
         </div>
         <p class="also-line">Also in Plus: Today on your Lock Screen, StandBy, focus sounds, adding from your Mac and matching app icons. <a href="features.html#plus">See all of Plus</a></p>
       </div>
@@ -495,6 +476,7 @@ footer .tm { margin: 4px 0 0; max-width: 70ch; }
   </div>
 </div>
 
+<script src="sun.js?v=20270104"></script>
 <script>
 (() => {
   const hero = document.getElementById('hero');
@@ -510,30 +492,24 @@ footer .tm { margin: 4px 0 0; max-width: 70ch; }
   const P0 = { x: -10, y: 300 }, C = { x: 500, y: -40 }, P1 = { x: 1010, y: 300 };
   const pt = s => { const u = 1 - s; return { x: u*u*P0.x + 2*u*s*C.x + s*s*P1.x, y: u*u*P0.y + 2*u*s*C.y + s*s*P1.y }; };
   let rise = 0;
+  const radius = () => sun.clientWidth / 5.6;
+  const light = window.SoonishSun && SoonishSun.rest(sun, radius);
   function draw() {
     const w = band.clientWidth, h = band.clientHeight, p = pt(t);
-    const x = p.x / 1000 * w, top = p.y / 300 * h, y = h + (top - h) * rise;
+    const x = p.x / 1000 * w, top = p.y / 300 * h, from = h + radius() * .1, y = from + (top - from) * rise;
     sun.style.transform = `translate(${x}px, ${y}px)`;
+    if (light) light.rise(rise, h - y);
     let d = ''; for (let i = 0; i <= 30; i++) { const q = pt(t * i / 30); d += (i ? ' L ' : 'M ') + q.x.toFixed(1) + ' ' + q.y.toFixed(1); }
     trail.setAttribute('d', d); { const ah = document.getElementById('ahead'); if (ah) { let a = ''; for (let i = 0; i <= 30; i++) { const q = pt(t + (1 - t) * i / 30); a += (i ? ' L ' : 'M ') + q.x.toFixed(1) + ' ' + q.y.toFixed(1); } ah.setAttribute('d', a); } }
   }
-  function animate(to, ms, done) {
-    if (reduce) { rise = to; draw(); done && done(); return; }
+  function animate(to, ms) {
+    if (reduce) { rise = to; draw(); return; }
     const from = rise, start = performance.now();
-    const step = n => { const k = Math.min(1, (n - start) / ms), e = 1 - Math.pow(1 - k, 3);
-      rise = from + (to - from) * e; draw(); if (k < 1) requestAnimationFrame(step); else done && done(); };
+    const step = n => { const k = Math.min(1, Math.max(0, n - start) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      rise = from + (to - from) * e; draw(); if (k < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   }
-  // The burst, over the whole page as in the app: long beams, two rings, the glow swells, the sky warms.
-  function burst() {
-    const r = sun.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    const layer = document.createElement('div'); layer.className = 'burst';
-    layer.innerHTML = `<div class="beams" style="left:${cx}px;top:${cy}px"></div><div class="ring" style="left:${cx}px;top:${cy}px"></div><div class="ring two" style="left:${cx}px;top:${cy}px"></div>`;
-    document.body.appendChild(layer); setTimeout(() => layer.remove(), 2800);
-    sun.classList.remove('swell'); void sun.offsetWidth; sun.classList.add('swell');
-    hero.style.setProperty('--sx', (cx / innerWidth * 100) + '%');
-    hero.classList.remove('warm'); void hero.offsetWidth; hero.classList.add('warm');
-  }
+  const place = () => { const r = sun.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: radius() }; };
   const clock = d => d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   let busy = false;
   check.addEventListener('click', () => {
@@ -545,15 +521,11 @@ footer .tm { margin: 4px 0 0; max-width: 70ch; }
     if (reduce) { animate(1, 0); return; }
     busy = true;
     const ring = document.createElement('span'); ring.className = 'ripple'; check.appendChild(ring); setTimeout(() => ring.remove(), 800);
-    // A small light leaves the circle and flies up into the sun; the sun rises when it lands.
-    const a = check.getBoundingClientRect(), s = sun.getBoundingClientRect();
-    const mote = document.createElement('div'); mote.className = 'mote'; document.body.appendChild(mote);
-    const from = { x: a.left + a.width / 2, y: a.top + a.height / 2 }, to = { x: s.left + s.width / 2, y: s.top + s.height / 2 };
-    const start = performance.now();
-    const fly = n => { const k = Math.min(1, (n - start) / 700), e = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2;
-      mote.style.left = from.x + (to.x - from.x) * e + 'px'; mote.style.top = from.y + (to.y - from.y) * e + 'px';
-      if (k < 1) requestAnimationFrame(fly); else { mote.remove(); animate(1, 1300, () => { burst(); busy = false; }); } };
-    requestAnimationFrame(fly);
+    // As in the app: a small light leaves the circle and flies into the sun. When it lands the sun climbs,
+    // and near the top the page dims for a beat and the light breaks over everything.
+    const c = check.getBoundingClientRect(), p = place(), horizon = band.getBoundingClientRect().bottom;
+    const climb = () => { animate(1, 2600); if (window.SoonishSun) setTimeout(() => SoonishSun.burst(place), 1580); setTimeout(() => { busy = false; }, 5300); };
+    if (window.SoonishSun) SoonishSun.mote({ from: [c.left + c.width / 2, c.top + c.height / 2], to: [p.x, p.y], sun: [p.x, p.y], horizon, r: p.r }, climb); else climb();
   });
   draw(); addEventListener('resize', draw);
 
